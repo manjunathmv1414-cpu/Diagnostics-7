@@ -1,0 +1,6 @@
+{
+  "name": "Veyra Diagnostics",
+  "description": "Modern Diagnostics Centre & Healthcare Services offering Blood Labs, Ultrasound, X-Ray, ECG, TMT, preventive health check-up packages, and specialist doctor consultations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-orange: #F44708;
+  --color-brand-orange-dark: #D63C04;
+  --color-brand-black: #0B060D;
+  --color-brand-grey: #5D5557;
+  --color-brand-cream: #FFE6A7;
+  --color-brand-cream-soft: #FFF7E2;
+  --color-surface-warm: #FAF8F6;
+  --color-border-hairline: #E8E3E0;
+
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-editorial: "Playfair Display", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-brand-black);
+    background-color: #ffffff;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #F44708;
+    outline-offset: 2px;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.bg-diagnostic-grid {
+  background-image:
+    linear-gradient(to right, rgba(93, 85, 87, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(93, 85, 87, 0.07) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.bg-diagnostic-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 230, 167, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 230, 167, 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@keyframes pulse-trace {
+  0% {
+    stroke-dashoffset: 640;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-ecg-trace {
+  stroke-dasharray: 640;
+  animation: pulse-trace 5.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-ecg-trace {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
